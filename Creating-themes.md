@@ -203,7 +203,6 @@ A material whose **name** is a media kind is a **slot**: the launcher puts that 
 | `back` | the back cover | `generated`: a darker panel with the title and a strip of the cover |
 | `spine` | the spine | `generated`: the cover's main colour with the title |
 | `label` | a disc or cartridge label | `generated`: a paper label with the title |
-| `box_texture` | a whole box's unfolded art (the user's own image) | your authored texture |
 | `screenshot` | a screenshot | your authored texture |
 | `logo` | the game's logo | your authored texture |
 | `hero` | a wide banner | your authored texture |
