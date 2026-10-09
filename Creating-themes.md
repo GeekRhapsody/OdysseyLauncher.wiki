@@ -60,7 +60,7 @@ name = "My theme"
 
 Make it your own a piece at a time. Memory Card's game templates are free for you to use by name, so you can restyle the look without modelling anything:
 
-`dvd_case`, `jewel_case`, `psx_jewel_case`, `cartridge_box`, `gameboy_box`, `generic_box_spine`, `generic_box_top_spine`, `generic_box_logo`, `snes_box_horizontal`, `snes_box_vertical`, `clamshell`, `umd_case`, `arcade_cabinet`, `flat_cover`, `flat_screenshot`.
+`dvd_case`, `jewel_case`, `psx_jewel_case`, `cartridge_box`, `gameboy_box`, `generic_box_spine`, `generic_box_top_spine`, `generic_box_logo`, `snes_box_horizontal`, `snes_box_vertical`, `clamshell`, `megadrive_clamshell`, `umd_case`, `switch_case`, `arcade_cabinet`, `flat_cover`, `flat_screenshot`.
 
 ```toml
 name = "Dark mode"
