@@ -85,6 +85,8 @@ neon-arcade/                      the folder name is the theme's id
     systems/console.glb           system models
   logos/
     ps2.png                       a system's image for its card, named after the system's id
+  videos/
+    ps2.mp4                       a video a system's card plays on its screen while it's focused
 ```
 
 - Only `theme.toml` is required. Put models in whatever folders you like; the manifest names each one by a path relative to the theme folder, with `/` separators. A path can't leave the folder.
@@ -141,6 +143,7 @@ tint = false
 colour = "#2B4C9A"                       # the card's tint and the colour of its games' plain boxes
 game_template = "crt_tv"
 logo = "art/ps2.png"                     # default: logos/ps2.png (.jpg, .jpeg, .webp)
+video = "videos/ps2.mp4"                 # an MP4 the card plays on its `video` material while focused; needs model
 
 [systems.ps2.look.background]            # the look while ps2's games are shown; replaces the theme's block whole
 top_left     = "#1E2A4E"
@@ -210,6 +213,7 @@ A material whose **name** is a media kind is a **slot**: the launcher puts that 
 - Names ignore case and Blender's `.001` suffix: `Cover.001` is the cover.
 - **No slot is required**, not even `cover`. A television with only a `screenshot` slot is fine, and so is a model with no slots at all.
 - Any image can fill any slot (a `label` can show the logo, a screen can show the cover) using a slot's **chain** in the manifest.
+- One more name, for system models only: a material named **`video`** is the card's screen for its theme's video (see [Making a system model](#making-a-system-model)). It isn't a slot.
 - Use any other name for plain parts. Memory Card's models call their body material `case`.
 - Don't use a slot name for a plain part by accident: a material called `label` is a slot.
 
@@ -319,6 +323,12 @@ A system model is the card a system is shown as on the systems screen, and it is
 - **A logo is drawn whole, never cropped:** within a margin of at most 88% of the face's width and 84% of its height, over the slot's fallback. Over `authored` it is not multiplied by the material colour, so a dark slot material shows the logo on its own colour. Crop each logo image to what it shows, because the transparent border counts as part of it. PNG, JPEG or WebP; larger than 512 px gains nothing.
 - **One model for every system.** Slab does this: one slab model, and 169 logos in `logos/`. Set `[defaults] system_model`, add `[defaults.system_slots]`, and drop images into `logos/`.
 - **The first time a theme with logos is used**, its logos are baked into textures in the background (Slab's 169 take about 7 s), and a card shows its fallback until its own is ready. Only the most recent theme with logos is kept baked.
+- **Playing a video on the card.** A card can show a video on a screen while it's focused, as the console theme's Amstrad CPC monitor does:
+  - Give the screen a material named `video` with a base colour texture **of its own** (white base colour, UVs spanning 0 to 1 across the screen, upright). That texture shows whenever the video isn't playing, so make it the video's first frame.
+  - Name the video beside the model: `[systems.<id>] model = "..."` and `video = "videos/<id>.mp4"`. A `video` without a `model` in the same entry is ignored, with a warning.
+  - The video plays without sound, starting with the card's `focused` clip and starting again each time the clip loops, so **make it as long as the clip** to keep the two in step. Without a `focused` clip it simply loops.
+  - Encode it as H.264 4:2:0, no sound, no bigger than the screen needs (textures are drawn at most 1024 pixels wide): `ffmpeg -i in.mp4 -c:v libx264 -pix_fmt yuv420p -g 30 -an out.mp4`. Windows decodes it; elsewhere the card shows the texture.
+  - Only the focused card plays, while the systems screen is showing. The decoder adds about 50 MB of memory while it does.
 - **Clips** are welcome here, because system models can have `idle` (a game template should not). The Mega Drive card in the console theme has a `focused` clip that inserts a cartridge, and the Switch's slides a Joy-Con up its rail.
 
 System cards share the same material and animation names as game templates.
@@ -445,6 +455,7 @@ It prints the triangle, material and texture counts against the budget, the slot
 | Art is stretched or cut off | The face's aspect ratio is wrong | Add an `aspect` custom property and export Custom Properties |
 | Art is upside down or mirrored | The slot's UVs aren't upright from outside | Flip the UV island |
 | A slot shows only a plain colour | The material isn't named after a slot, or its chain names kinds the game has no art for | Check the name, then the chain |
+| A card's video doesn't play | No material named `video`, it has no texture of its own, the `video` key isn't in the same entry as the card's `model`, or the file is 4:4:4 or not H.264 | Check the console and `models.log`, and re-encode with `-pix_fmt yuv420p` |
 | A card shows no logo | The chain doesn't name `logo`, the image isn't named after the system's **id** (`megadrive`, not "Mega Drive"), or it is still being baked | Check `[defaults.system_slots]`, the id and the console |
 | The model is tiny, or huge, with a units warning | Modelled in centimetres or millimetres | Scale it to about 1 m and apply the scale |
 | A clip doesn't play | Not named `idle`, `focused` or `launch`, or not exported | Rename the action and push it onto the NLA stack |
