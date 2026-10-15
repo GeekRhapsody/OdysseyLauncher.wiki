@@ -24,9 +24,9 @@ These three hold shortcuts rather than ROMs: `.lnk`, `.url`, `.bat` and `.cmd` f
 - `steam`: the `.url` files Steam makes (Manage, Add desktop shortcut). They are handed to Steam, and the launcher follows the game until it ends.
 - `desktop`: shortcuts to programs that aren't games.
 
-## Favourites and Recently played
+## Favourites, Recently played and All games
 
-These two systems have no folder. The launcher makes them from your favourites and play history.
+These three have no folder. The launcher makes them from your favourites, your play history and every game it found.
 
 ## All systems
 

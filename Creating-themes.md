@@ -96,7 +96,7 @@ neon-arcade/                      the folder name is the theme's id
 
 - Only `theme.toml` is required. Put models in whatever folders you like; the manifest names each one by a path relative to the theme folder, with `/` separators. A path can't leave the folder.
 - Models are **glTF 2.0 binary (`.glb`) only.** Convert anything else first.
-- `logos/` is the one folder found by name. An image there called after a system's id (`logos/ps2.png`, `.jpg`, `.jpeg` or `.webp`) is that system's logo, for its card. The ids are the [ROM folder names](ROM-folder-names), plus `favourites` and `recently_played` for the Favourites and Recently played cards.
+- `logos/` is the one folder found by name. An image there called after a system's id (`logos/ps2.png`, `.jpg`, `.jpeg` or `.webp`) is that system's logo, for its card. The ids are the [ROM folder names](ROM-folder-names), plus `favourites`, `recently_played` and `all_games` for the Favourites, Recently played and All games cards.
 
 ## The manifest, `theme.toml`
 
@@ -195,7 +195,7 @@ For each game, the launcher uses the first of these that exists and loads:
 7. Memory Card's template for that system.
 8. Memory Card's default template.
 
-For a system's card: the user's `%APPDATA%\OdysseyLauncher\models\systems\<system>.glb`, then your `[systems.<id>] model`, then your `[defaults] system_model`, then Memory Card's generic slab. Favourites and Recently played work the same way with the ids `favourites` and `recently_played`: `[systems.favourites] model = "..."` gives that card a model of its own (the Console theme's Power Star), and their games keep their own systems' templates.
+For a system's card: the user's `%APPDATA%\OdysseyLauncher\models\systems\<system>.glb`, then your `[systems.<id>] model`, then your `[defaults] system_model`, then Memory Card's generic slab. Favourites, Recently played and All games work the same way with the ids `favourites`, `recently_played` and `all_games`: `[systems.favourites] model = "..."` gives that card a model of its own (the Console theme's Power Star), and their games keep their own systems' templates.
 
 A model that is missing, broken or too heavy is skipped, and the next one is used.
 
