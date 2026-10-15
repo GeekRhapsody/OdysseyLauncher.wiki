@@ -235,7 +235,7 @@ The first source that exists wins. `generated` and `authored` always succeed, so
 - **Base colour:** set the slot material's base colour to **white**, because it multiplies the art. To give the slot a fallback picture (`authored`), plug an image into its Base Color.
 - **Aspect ratio:** art is centre-cropped to fill the face. The launcher measures the face's width over height from the mesh, which works for flat, upright faces. For a face that is curved or tilted (a TV screen tipped back), add a **material custom property** called `aspect`, a float such as `1.333`, and tick *Custom Properties* when you export (it is written as `extras.aspect`).
 - **Fit:** `fit = "whole"` for a slot in the manifest stops the art being cropped; it is fitted inside the face at its own proportions (a tall game gets bars at the sides). A `logo` is always drawn whole, with a margin.
-- **Resolution:** a game's cover is streamed at 512², and every other slot at 256², whatever the source size. A slot your chains don't name costs nothing.
+- **Resolution:** a game's cover is streamed at 512², and every other slot at 256², whatever the source size. When a game is inspected (R3, or Z: large in the middle of the screen), every slot's art is read again at 1024², so a back or label is as sharp as its image allows, up to that size. A slot your chains don't name costs nothing.
 
 ## Animation names
 
