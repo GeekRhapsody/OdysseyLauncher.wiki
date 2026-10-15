@@ -52,7 +52,7 @@ Things to know:
 
 ## The smallest possible theme
 
-Every theme builds on the hidden base theme, **Memory Card**. Whatever your theme leaves out comes from it: the background and lights, the colour of each system, the card for each system, a game template for each system, and the menus (the launcher's own deep blue, and its font). So this is a valid theme:
+Every theme builds on the hidden base theme, **Memory Card**. Whatever your theme leaves out comes from it: the background and lights, the colour of each system, the card for each system, a game template for each system, the menus (the launcher's own deep blue, and its font), and how much the grid's items sway and bob. So this is a valid theme:
 
 ```toml
 name = "My theme"
@@ -163,12 +163,17 @@ background = "#141414"                   # the panels; rows, frames and borders 
 text = "#ECECEC"                         # the text; dim and faint text are mixed from it towards background
 accent = "#C8C8C8"                       # the focused row's border and glow, section headings, values
 font = "fonts/menu.ttf"                  # a TTF, OTF, WOFF or WOFF2 in the theme folder, at most 4 MB
+
+[motion]                                 # the grid's own motion; every key optional
+focus_sway = 1.0                         # the focused item's sway: 0 to 3 times the launcher's own; 0 faces you
+idle_bob = 1.0                           # the other items' bob: 0 to 3 times the launcher's own; 0 holds them still
 ```
 
 - Colours are `#RRGGBB` in sRGB.
 - Lights are in **view space**, so they stay put while the grid scrolls. Lights you don't define are off.
 - A per-system `background`, `ambient` or `lights` block replaces the theme's block of that name whole. Entering a system cross-fades to its look.
 - **`[ui.menu]`** styles the menus: the settings, the options and details screens, the power menu, dialogs, the on-screen keyboard, the file pickers and the progress cards. The names and hints over the grids, the status icons and the titles on cards keep the launcher's look. Set any of `background`, `text` and `accent` and every other menu colour is mixed from those three; set none and the menus stay exactly as the launcher draws them. Keep the text light on a dark background (or dark on a light one). Green, amber and red mean the same in every theme.
+- **`[motion]`** sets how lively the grid is, for models without their own clips: `focus_sway` is how far the focused item swings from side to side (showing its spine), and `idle_bob` how far every other item floats up and down. 1 is the launcher's own, 0.5 half, 2 twice, and 0 none (the focused item then faces you). A calmer or livelier theme runs just as fast.
 - **A menu font** loads in the background when the theme is chosen, so the menus switch to it a moment later. The menus are laid out for the default font, so a much wider font can cut titles short; check with `--open=settings` (see [Testing](#testing)). A font over 4 MB (one with every Chinese, Japanese and Korean character, say) is refused, and the default font is used. Characters your font lacks are drawn in a system font.
 - A `[templates.<id>]` table that uses the id of one of Memory Card's templates **extends** it: each key you leave out is Memory Card's. This keeps the DVD case and changes only its back:
 
@@ -264,7 +269,7 @@ A model can have up to three animation clips. The **names matter**: they are how
 - Clips can move, rotate and scale nodes. To animate a part, make it a **separate object**: the sample TV's aerials are separate objects, and the console theme's Mega Drive cartridge and the Switch's Joy-Con slide the same way. Skins (at most 64 joints) and shape keys (at most 8 per mesh) are carried through too but are untested on a real model, so check them in the launcher.
 - **Start and end near the rest pose.** While a `focused` or `launch` clip is playing the item is blended back to its rest pose afterwards, so a clip that ends somewhere else will visibly jump.
 - Keep a `launch` clip **under 2 seconds**; the emulator starts then regardless.
-- If a state has no clip, the grid adds its own motion: a gentle bob for idle, a sway for focused, and a spin towards the camera for launch. The grid always lifts and enlarges the focused item as well. A `focused` clip replaces the sway, and a `launch` clip replaces the spin.
+- If a state has no clip, the grid adds its own motion: a gentle bob for idle, a sway for focused, and a spin towards the camera for launch. The grid always lifts and enlarges the focused item as well. A `focused` clip replaces the sway, and a `launch` clip replaces the spin. Your theme's `[motion]` sets how far the sway and the bob go.
 - **Idle clips cost performance on game templates.** Game templates are drawn in batches (one draw call for every game using the template). A template with an `idle` clip can't be batched: every game plays its own, so each is drawn on its own, for up to 64 on screen. Give **game templates `focused` and `launch` clips only**, and keep `idle` clips for system models.
 - A model with only `focused` and `launch` clips is still batched. The focused item is swapped onto its own copy while the clip plays.
 
