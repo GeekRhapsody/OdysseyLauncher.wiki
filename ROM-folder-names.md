@@ -12,7 +12,7 @@ The names are the same ones [ES-DE](https://es-de.org/) and RetroBat use, so a c
 
 Use lower-case folder names. Windows doesn't tell the cases apart, but Linux does.
 
-A game can sit directly in the system's folder or in a subfolder of it. Only files with the system's file types are listed, and `.m3u`, `.cue` and `.gdi` files group a multi-disc or multi-track game into one entry. Each system's file types are in [`systems.toml`](https://github.com/GeekRhapsody/OdysseyLauncher/blob/main/src/Launcher.Core/Defaults/systems.toml).
+A game can sit directly in the system's folder or in a subfolder of it. Only files with the system's file types are listed, and `.m3u`, `.cue` and `.gdi` files group a multi-disc or multi-track game into one entry. On PlayStation 3, 4 and 5 a game is a folder, named with the system's file type (`Bloodborne.ps4`, `Astro's Playroom.ps5`): the launcher lists it as one game and hands the emulator the folder. Each system's file types are in [`systems.toml`](https://github.com/GeekRhapsody/OdysseyLauncher/blob/main/src/Launcher.Core/Defaults/systems.toml).
 
 Systems with no games are hidden from the systems grid, unless you set `hide_empty_systems = false` under `[display]` in `settings.toml`.
 
@@ -149,6 +149,7 @@ There are 167 built-in systems, sorted by name.
 | PlayStation 2 | `ps2` | - |
 | PlayStation 3 | `ps3` | - |
 | PlayStation 4 | `ps4` | - |
+| PlayStation 5 | `ps5` | - |
 | PlayStation Portable | `psp` | - |
 | Pokémon Mini | `pokemini` | - |
 | Ports | `ports` | - |
