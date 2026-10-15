@@ -1,6 +1,6 @@
 # Creating themes
 
-A theme changes how Odyssey Launcher looks: the background, the lighting, the 3D card for each system, and the 3D model each game is shown on (a case, a cartridge, a television, an arcade cabinet...). This page explains where themes go, how to write one, and how to build the two kinds of model a theme can contain:
+A theme changes how Odyssey Launcher looks: the background, the lighting, the menus' colours and font, the 3D card for each system, and the 3D model each game is shown on (a case, a cartridge, a television, an arcade cabinet...). This page explains where themes go, how to write one, and how to build the two kinds of model a theme can contain:
 
 - **System models** (also called cards): what each system looks like on the systems screen.
 - **Game templates**: the model every game of a system is drawn on, with the game's artwork wrapped onto it.
@@ -52,7 +52,7 @@ Things to know:
 
 ## The smallest possible theme
 
-Every theme builds on the hidden base theme, **Memory Card**. Whatever your theme leaves out comes from it: the background and lights, the colour of each system, the card for each system, and a game template for each system. So this is a valid theme:
+Every theme builds on the hidden base theme, **Memory Card**. Whatever your theme leaves out comes from it: the background and lights, the colour of each system, the card for each system, a game template for each system, and the menus (the launcher's own deep blue, and its font). So this is a valid theme:
 
 ```toml
 name = "My theme"
@@ -73,6 +73,11 @@ bottom_right = "#08080C"
 
 [defaults]
 game_template = "flat_cover"      # every system without its own template shows plain covers
+
+[ui.menu]
+background = "#141414"            # dark grey menus, as the Slab theme has
+text = "#ECECEC"
+accent = "#C8C8C8"
 ```
 
 ## Theme folder layout
@@ -152,11 +157,19 @@ top_left     = "#1E2A4E"
 top_right    = "#3A2418"
 bottom_left  = "#06080E"
 bottom_right = "#100A08"
+
+[ui.menu]                                # the menus' look; every key optional
+background = "#141414"                   # the panels; rows, frames and borders are mixed from it and accent
+text = "#ECECEC"                         # the text; dim and faint text are mixed from it towards background
+accent = "#C8C8C8"                       # the focused row's border and glow, section headings, values
+font = "fonts/menu.ttf"                  # a TTF, OTF, WOFF or WOFF2 in the theme folder, at most 4 MB
 ```
 
 - Colours are `#RRGGBB` in sRGB.
 - Lights are in **view space**, so they stay put while the grid scrolls. Lights you don't define are off.
 - A per-system `background`, `ambient` or `lights` block replaces the theme's block of that name whole. Entering a system cross-fades to its look.
+- **`[ui.menu]`** styles the menus: the settings, the options and details screens, the power menu, dialogs, the on-screen keyboard, the file pickers and the progress cards. The names and hints over the grids, the status icons and the titles on cards keep the launcher's look. Set any of `background`, `text` and `accent` and every other menu colour is mixed from those three; set none and the menus stay exactly as the launcher draws them. Keep the text light on a dark background (or dark on a light one). Green, amber and red mean the same in every theme.
+- **A menu font** loads in the background when the theme is chosen, so the menus switch to it a moment later. The menus are laid out for the default font, so a much wider font can cut titles short; check with `--open=settings` (see [Testing](#testing)). A font over 4 MB (one with every Chinese, Japanese and Korean character, say) is refused, and the default font is used. Characters your font lacks are drawn in a system font.
 - A `[templates.<id>]` table that uses the id of one of Memory Card's templates **extends** it: each key you leave out is Memory Card's. This keeps the DVD case and changes only its back:
 
   ```toml
@@ -377,6 +390,8 @@ What happens when you go over:
 
 Normal, metallic-roughness, occlusion and emissive maps don't count (they are not drawn yet).
 
+A menu font (`[ui.menu] font`) can be at most **4 MB**.
+
 ### Sensible targets
 
 The limits are ceilings, not targets. The launcher is built to hold the display's refresh rate while scrolling thousands of games on a Steam Deck, so spend the budget carefully. These are recommendations:
@@ -436,6 +451,7 @@ OdysseyLauncher.exe -- --user-dir=C:\ThemeTest --theme=neon-arcade
 | `--layout=single/list` | Shows a system's card, and a game's model, about half the screen high, so it's the closest look at your detail. |
 | `--layout=carousel/carousel` | Turns the items beside the focused one towards it. |
 | `--no-overlay` | Hides the text, so you can check the background corners. |
+| `--open=settings` | Opens the settings straight away, to check your menus (also `power`, `keyboard`, `confirm`, `folder-picker`). |
 | `--capture=C:\ThemeTest\shot.png --capture-frame=150` | Saves a screenshot and quits. |
 
 Check it with games that have art and games that have none. A scraped library has both.
