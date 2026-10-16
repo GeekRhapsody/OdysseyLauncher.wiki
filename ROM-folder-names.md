@@ -61,7 +61,7 @@ There are 167 built-in systems, sorted by name.
 | Atari ST | `atarist` | - |
 | Atari XE | `atarixe` | - |
 | Atomiswave | `atomiswave` | - |
-| Bally Astrocade | `astrocde` | - |
+| Bally Astrocade | `astrocade` | `astrocde` |
 | Capcom Play System | `cps` | - |
 | Capcom Play System I | `cps1` | - |
 | Capcom Play System II | `cps2` | - |
