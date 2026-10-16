@@ -510,11 +510,11 @@ The launcher can download themes itself (Settings, Look, **Download themes**: se
    .\tools\scrape-cli\bin\Debug\net8.0\odyssey-scrape.exe inspect-theme --json <your theme's folder>
    ```
 
-   It loads the theme as the launcher does, checks every model against its limits, and prints the `covers` block the list uses to say what your theme brings (system cards and logos, templates, its own menus, videos). Fix every error.
+   It loads the theme as the launcher does, checks every model against its limits, and prints a `covers` block: what your theme brings (system cards and logos, templates, its own menus, videos), which the list can show in its details. It's optional. Fix every error.
 5. **Take two to four 16:9 screenshots** (the list shows the first small, and all of them full screen): the systems and a system's games at least, at 1280 × 720 or larger. `--capture=<file>.png` takes one (see Testing).
-6. **Open an issue or a pull request** on `odyssey-themes` with the repository's https URL, the full commit to list, the id, the name, your name, a sentence or two about it, the oldest launcher version it needs if it uses something new, and the screenshots.
+6. **Open an issue or a pull request** on `odyssey-themes` with the repository's https URL (users get its default branch), the id, the name, your name, a sentence or two about it, the oldest launcher version it needs if it uses something new, and the screenshots.
 
-**Updates:** push your changes, then ask for the new commit to be listed. Users keep the commit that was tested until the list moves to the new one, and then see **Update** on its row. A file a user added to your theme's folder survives an update; a file of yours they edited is overwritten (the launcher asks them first).
+**Updates:** your theme is tested once, before it's listed. After that, whatever you push to its default branch reaches users as an update the next time they press **A** on it in Download themes, as with ES-DE's themes. Nobody reviews updates, so keeping the theme working is up to you: try changes before you push them, and don't rewrite the branch's history. A version a user's launcher can't load is refused there, and they keep the one they had. A file a user added to your theme's folder survives an update; a file of yours they edited is overwritten (the launcher asks them first).
 
 **Try it the way users will:** put a `themes.json` in a folder (copy [the repository's example](https://github.com/GeekRhapsody/OdysseyLauncher/blob/main/tests/themes-list/themes.json)), name your repository in it by a `file:///C:/...` URL (only a local list may), and open the downloader on it:
 

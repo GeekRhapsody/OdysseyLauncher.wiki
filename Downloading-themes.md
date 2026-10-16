@@ -1,6 +1,6 @@
 # Downloading themes
 
-Odyssey Launcher can get themes for you, keep them up to date and remove them, without leaving the launcher, like ES-DE's theme downloader. The themes come from a list the launcher's author keeps, [GeekRhapsody/odyssey-themes](https://github.com/GeekRhapsody/odyssey-themes), and each one is tested before it's added.
+Odyssey Launcher can get themes for you, keep them up to date and remove them, without leaving the launcher, like ES-DE's theme downloader. The themes come from a list the launcher's author keeps, [GeekRhapsody/odyssey-themes](https://github.com/GeekRhapsody/odyssey-themes), and each one is tested before it's added. After that, each theme's updates come straight from its author.
 
 ## Opening it
 
@@ -15,9 +15,8 @@ Each theme shows its first screenshot, its name, who made it, what you have of i
 | On the right | What it means | A |
 |---|---|---|
 | Get | You don't have it (**New** after its name if it was just added) | Downloads it, then offers to use it |
-| Installed | You have it, up to date | Uses it |
-| In use | It's the theme you're using | Nothing to do |
-| Update | A newer version has been tested and listed | Updates it |
+| Installed | You have it | Checks for an update, and gets it if there is one |
+| In use | It's the theme you're using | The same; an update to it is loaded straight away |
 | Replace | A theme of yours with the same folder name is in the way, or a download was interrupted | Asks first, then keeps a copy of what was there and downloads it |
 | Needs x.y.z | It needs a newer version of the launcher | Says so: update the launcher first |
 
