@@ -22,6 +22,7 @@ The full reference is [`docs/THEMING.md`](https://github.com/GeekRhapsody/Odysse
 11. [Exporting from Blender](#exporting-from-blender)
 12. [Testing](#testing)
 13. [Troubleshooting](#troubleshooting)
+14. [Sharing your theme](#sharing-your-theme)
 
 ## Where themes go
 
@@ -48,6 +49,7 @@ Then pick it:
 Things to know:
 
 - The launcher's own themes (`console`, `slab` and the hidden base theme `memory-card`) live in the `themes` folder beside `OdysseyLauncher.exe`. A theme of yours with the same id as `console` or `slab` replaces it. **`memory-card` is reserved:** a user theme with that id is ignored.
+- Themes from the launcher's download list ([Downloading themes](Downloading-themes)) go in the same folder, each as a git clone.
 - A good way to start is to copy the sample theme, [`samples/themes/retro-tv`](https://github.com/GeekRhapsody/OdysseyLauncher/tree/main/samples/themes/retro-tv), into your themes folder and rename the copy. It has a CRT television as a game template, a console as a system model, and animation clips.
 
 ## The smallest possible theme
@@ -494,3 +496,28 @@ It prints the triangle, material and texture counts against the budget, the slot
 | The model is tiny, or huge, with a units warning | Modelled in centimetres or millimetres | Scale it to about 1 m and apply the scale |
 | A clip doesn't play | Not named `idle`, `focused` or `launch`, or not exported | Rename the action and push it onto the NLA stack |
 | "more than twice the ... may have" in the log | The model is too heavy, so it was rejected | Decimate it or merge materials |
+
+## Sharing your theme
+
+The launcher can download themes itself (Settings, Look, **Download themes**: see [Downloading themes](Downloading-themes)). The list it offers is [GeekRhapsody/odyssey-themes](https://github.com/GeekRhapsody/odyssey-themes), and every theme on it is tested before it's added. To get yours on it:
+
+1. **Give it a git repository of its own**, with `theme.toml` at the top: the repository is the theme folder. A theme in a subfolder isn't found.
+2. **Pick its id**: the folder it's installed in, in lower-case letters, digits, `_` and `-`, and not `memory-card`, `console` or `slab`.
+3. **Keep the history small.** Users download every commit, so a 20 MB model committed ten times costs them 200 MB. Commit finished models, and squash early work before submitting. A `.gitattributes` with `*.glb binary`, `*.png binary`, `*.webp binary` and `*.mp4 binary` keeps git from touching their bytes.
+4. **Check it** from the repository, after `dotnet build`:
+
+   ```
+   .\tools\scrape-cli\bin\Debug\net8.0\odyssey-scrape.exe inspect-theme --json <your theme's folder>
+   ```
+
+   It loads the theme as the launcher does, checks every model against its limits, and prints the `covers` block the list uses to say what your theme brings (system cards and logos, templates, its own menus, videos). Fix every error.
+5. **Take two to four 16:9 screenshots** (the list shows the first small, and all of them full screen): the systems and a system's games at least, at 1280 × 720 or larger. `--capture=<file>.png` takes one (see Testing).
+6. **Open an issue or a pull request** on `odyssey-themes` with the repository's https URL, the full commit to list, the id, the name, your name, a sentence or two about it, the oldest launcher version it needs if it uses something new, and the screenshots.
+
+**Updates:** push your changes, then ask for the new commit to be listed. Users keep the commit that was tested until the list moves to the new one, and then see **Update** on its row. A file a user added to your theme's folder survives an update; a file of yours they edited is overwritten (the launcher asks them first).
+
+**Try it the way users will:** put a `themes.json` in a folder (copy [the repository's example](https://github.com/GeekRhapsody/OdysseyLauncher/blob/main/tests/themes-list/themes.json)), name your repository in it by a `file:///C:/...` URL (only a local list may), and open the downloader on it:
+
+```
+godot --path godot -- --user-dir=<absolute folder> --open=themes --themes-list=<absolute folder with themes.json>
+```
