@@ -1,6 +1,6 @@
 # Creating themes
 
-A theme changes how Odyssey Launcher looks: the background, the lighting, the menus' colours and font, the 3D card for each system, and the 3D model each game is shown on (a case, a cartridge, a television, an arcade cabinet...). This page explains where themes go, how to write one, and how to build the two kinds of model a theme can contain:
+A theme changes how Odyssey Launcher looks: the background (colours, and optionally a wallpaper), the lighting, the menus' colours and font, the 3D card for each system, and the 3D model each game is shown on (a case, a cartridge, a television, an arcade cabinet...). This page explains where themes go, how to write one, and how to build the two kinds of model a theme can contain:
 
 - **System models** (also called cards): what each system looks like on the systems screen.
 - **Game templates**: the model every game of a system is drawn on, with the game's artwork wrapped onto it.
@@ -94,6 +94,8 @@ neon-arcade/                      the folder name is the theme's id
     ps2.png                       a system's image for its card, named after the system's id
   videos/
     ps2.mp4                       a video a system's card plays on its screen while it's focused
+  wallpapers/
+    main.webp                     a wallpaper behind everything (any folder: the manifest names it)
 ```
 
 - Only `theme.toml` is required. Put models in whatever folders you like; the manifest names each one by a path relative to the theme folder, with `/` separators. A path can't leave the folder.
@@ -115,6 +117,8 @@ top_left     = "#1B1F4A"
 top_right    = "#1B1F4A"
 bottom_left  = "#04040C"
 bottom_right = "#0B0B24"
+wallpaper    = "wallpapers/main.webp"    # optional: a PNG, JPEG or WebP over the corners, at most 16 MB
+fit          = "cover"                   # optional: "cover" (fill the screen, cropped evenly; the default) or "stretch"
 
 [look.ambient]
 colour = "#303038"
@@ -159,6 +163,7 @@ top_left     = "#1E2A4E"
 top_right    = "#3A2418"
 bottom_left  = "#06080E"
 bottom_right = "#100A08"
+wallpaper    = "wallpapers/ps2.png"      # optional: ps2's own; leave it out and its games show the corners alone
 
 [ui.menu]                                # the menus' look; every key optional
 background = "#141414"                   # the panels; rows, frames and borders are mixed from it and accent
@@ -174,6 +179,7 @@ idle_bob = 1.0                           # the other items' bob: 0 to 3 times th
 - Colours are `#RRGGBB` in sRGB.
 - Lights are in **view space**, so they stay put while the grid scrolls. Lights you don't define are off.
 - A per-system `background`, `ambient` or `lights` block replaces the theme's block of that name whole. Entering a system cross-fades to its look.
+- **A wallpaper** is drawn over the background's corners, behind everything else; the transparent parts of a PNG or WebP show the corners. The theme's wallpaper shows on the systems screen and in Favourites, Recently played and All games. A system's own `[systems.<id>.look.background]` shows its games over its own wallpaper, or over its corners alone if it has none: the block replaces the theme's whole, so repeat the theme's `wallpaper` there to keep it. **Make it 1920×1080.** The 3D is drawn at up to 1080p and the background goes through it, so a bigger image looks no sharper; the launcher scales anything larger down to fit 2560×1080. Each wallpaper takes about 8 MB of graphics memory, and the launcher keeps at most three. It loads in the background: the corners show until it's ready (a fraction of a second), then it fades in, and a system's wallpaper starts loading while its card is focused. Keep the middle of the screen calm, behind the boxes.
 - **`[ui.menu]`** styles the menus: the settings, the options and details screens, the power menu, dialogs, the on-screen keyboard, the file pickers and the progress cards. The text over the grids takes the same colours: the glow round the focused system's or game's name (top left) and the line under it, the hints, and the list layout's titles and highlight (the name itself stays white). The status icons and the titles on cards keep the launcher's look. Set any of `background`, `text` and `accent` and every other colour is mixed from those three; set none and the menus and the text over the grids stay exactly as the launcher draws them. Keep the text light on a dark background (or dark on a light one). Green, amber and red mean the same in every theme.
 - **`[motion]`** sets how lively the grid is, for models without their own clips: `focus_sway` is how far the focused item swings from side to side (showing its spine), and `idle_bob` how far every other item floats up and down. 1 is the launcher's own, 0.5 half, 2 twice, and 0 none (the focused item then faces you). A calmer or livelier theme runs just as fast.
 - **A menu font** loads in the background when the theme is chosen, so the menus switch to it a moment later. The menus are laid out for the default font, so a much wider font can cut titles short; check with `--open=settings` (see [Testing](#testing)). A font over 4 MB (one with every Chinese, Japanese and Korean character, say) is refused, and the default font is used. Characters your font lacks are drawn in a system font.
@@ -485,6 +491,7 @@ It prints the triangle, material and texture counts against the budget, the slot
 
 | You see | Why | Fix |
 |---|---|---|
+| A system's games show no wallpaper, or only the colours for a moment | Its `[systems.<id>.look.background]` replaces the theme's whole, wallpaper and all; or the image was still loading (it fades in) | Repeat `wallpaper` in the system's block; check the console for `Wallpaper:` warnings |
 | The theme isn't in the list | It's not in the themes folder, or `theme.toml` has a syntax error (the console names the line) | Check the path and the first error |
 | A system shows Memory Card's box | Your theme doesn't assign it a template, the template's model is missing or rejected | Read the console and `models.log` |
 | Art is stretched or cut off | The face's aspect ratio is wrong | Add an `aspect` custom property and export Custom Properties |
