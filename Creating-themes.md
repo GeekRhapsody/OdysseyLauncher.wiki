@@ -361,12 +361,12 @@ A system model is the card a system is shown as on the systems screen, and it is
 - **A logo is drawn whole, never cropped:** within a margin of at most 88% of the face's width and 84% of its height, over the slot's fallback. Over `authored` it is not multiplied by the material colour, so a dark slot material shows the logo on its own colour. Crop each logo image to what it shows, because the transparent border counts as part of it. PNG, JPEG or WebP; larger than 512 px gains nothing.
 - **One model for every system.** Slab does this: one slab model, and 169 logos in `logos/`. Set `[defaults] system_model`, add `[defaults.system_slots]`, and drop images into `logos/`.
 - **The first time a theme with logos is used**, its logos are baked into textures in the background (Slab's 169 take about 7 s), and a card shows its fallback until its own is ready. Only the most recent theme with logos is kept baked.
-- **Playing a video on the card.** A card can show a video on a screen while it's focused, as the console theme's Amstrad CPC monitor does:
+- **Playing a video on the card.** A card can show a video on a screen while it's focused, as the console theme's Amstrad CPC and Commodore 64 monitors and its Game Boys', Game Gear's and PSP's screens do:
   - Give the screen a material named `video` with a base colour texture **of its own** (white base colour, UVs spanning 0 to 1 across the screen, upright). That texture shows whenever the video isn't playing, so make it the video's first frame.
   - Name the video beside the model: `[systems.<id>] model = "..."` and `video = "videos/<id>.mp4"`. A `video` without a `model` in the same entry is ignored, with a warning.
   - The video plays without sound, starting with the card's `focused` clip and starting again each time the clip loops, so **make it as long as the clip** to keep the two in step. Without a `focused` clip it simply loops.
   - Encode it as H.264 4:2:0, no sound, no bigger than the screen needs (textures are drawn at most 1024 pixels wide): `ffmpeg -i in.mp4 -c:v libx264 -pix_fmt yuv420p -g 30 -an out.mp4`. Windows decodes it; elsewhere the card shows the texture.
-  - Only the focused card plays, while the systems screen is showing. The decoder adds about 50 MB of memory while it does.
+  - Only the focused card plays: on the systems screen while no menu covers it, and on the system's details screen (Y on the system), where the card stands large. The decoder adds about 50 MB of memory while it plays.
 - **Clips** are welcome here, because system models can have `idle` (a game template should not). The Mega Drive card in the console theme has a `focused` clip that inserts a cartridge, and the Switch's slides a Joy-Con up its rail.
 
 System cards share the same material and animation names as game templates.
