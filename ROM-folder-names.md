@@ -12,7 +12,7 @@ The names are the same ones [ES-DE](https://es-de.org/) and RetroBat use, so a c
 
 Use lower-case folder names. Windows doesn't tell the cases apart, but Linux does.
 
-A game can sit directly in the system's folder or in a subfolder of it. Only files with the system's file types are listed, and `.m3u`, `.cue` and `.gdi` files group a multi-disc or multi-track game into one entry. On PlayStation 3, 4 and 5 a game is a folder, named with the system's file type (`Bloodborne.ps4`, `Astro's Playroom.ps5`): the launcher lists it as one game and hands the emulator the folder. Each system's file types are in [`systems.toml`](https://github.com/GeekRhapsody/OdysseyLauncher/blob/main/src/Launcher.Core/Defaults/systems.toml).
+A game can sit directly in the system's folder or in a subfolder of it. Only files with the system's file types are listed, and `.m3u`, `.cue` and `.gdi` files group a multi-disc or multi-track game into one entry. On PlayStation 3, 4 and 5 a game is a folder, named with the system's file type (`Bloodborne.ps4`, `Astro's Playroom.ps5`): the launcher lists it as one game and hands the emulator the folder. PlayStation Vita games are `.vpk` or `.zip` packages, game folders named `<game>.psvita`, or ES-DE's `.psvita` files holding a title id: Vita3K installs a package or folder on its first launch, and after that the launcher starts the installed game by its title id, read from the file's name (`Gravity Rush (Europe) [PCSF00024].vpk`) or from the game itself. Each system's file types are in [`systems.toml`](https://github.com/GeekRhapsody/OdysseyLauncher/blob/main/src/Launcher.Core/Defaults/systems.toml).
 
 Systems with no games are hidden from the systems grid, unless you set `hide_empty_systems = false` under `[display]` in `settings.toml`.
 
@@ -31,7 +31,7 @@ These three have no folder. The launcher makes them from your favourites, your p
 ## All systems
 
 
-There are 167 built-in systems, sorted by name.
+There are 169 built-in systems, sorted by name.
 
 | System | Folder name | Alternative names |
 |---|---|---|
@@ -151,6 +151,7 @@ There are 167 built-in systems, sorted by name.
 | PlayStation 4 | `ps4` | - |
 | PlayStation 5 | `ps5` | - |
 | PlayStation Portable | `psp` | - |
+| PlayStation Vita | `psvita` | - |
 | Pokémon Mini | `pokemini` | - |
 | Ports | `ports` | - |
 | PV-1000 | `pv1000` | - |
