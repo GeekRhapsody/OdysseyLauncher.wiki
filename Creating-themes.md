@@ -334,7 +334,7 @@ A template can play the focused game's own video (the MP4 its scraper fetched) o
 - Moving to another game, launching, or opening the settings or a game's details or options stops it and shows the art again.
 - It fits like the slot's art: cropped, or with `fit = "whole"` boxed inside the face over the material's own texture. Give a curved screen an `aspect` property.
 - Games without a video keep their art. Only the focused game plays, so scrolling costs nothing, and the template stays batched.
-- Videos play on Windows; elsewhere the face shows its art.
+- Videos play on Windows and in the Linux AppImage; elsewhere the face shows its art.
 
 The built-in `generic_box_spine`, `generic_box_logo`, `generic_box_top_spine`, `flat_cover` and `flat_screenshot` do this. Their models are good ones to open in Blender.
 
@@ -365,7 +365,7 @@ A system model is the card a system is shown as on the systems screen, and it is
   - Give the screen a material named `video` with a base colour texture **of its own** (white base colour, UVs spanning 0 to 1 across the screen, upright). That texture shows whenever the video isn't playing, so make it the video's first frame.
   - Name the video beside the model: `[systems.<id>] model = "..."` and `video = "videos/<id>.mp4"`. A `video` without a `model` in the same entry is ignored, with a warning.
   - The video plays without sound, starting with the card's `focused` clip and starting again each time the clip loops, so **make it as long as the clip** to keep the two in step. Without a `focused` clip it simply loops.
-  - Encode it as H.264 4:2:0, no sound, no bigger than the screen needs (textures are drawn at most 1024 pixels wide): `ffmpeg -i in.mp4 -c:v libx264 -pix_fmt yuv420p -g 30 -an out.mp4`. Windows decodes it; elsewhere the card shows the texture.
+  - Encode it as H.264 4:2:0, no sound, no bigger than the screen needs (textures are drawn at most 1024 pixels wide): `ffmpeg -i in.mp4 -c:v libx264 -pix_fmt yuv420p -g 30 -an out.mp4`. Windows and the Linux AppImage decode it; elsewhere the card shows the texture.
   - Only the focused card plays: on the systems screen while no menu covers it, and on the system's details screen (Y on the system), where the card stands large. The decoder adds about 50 MB of memory while it plays.
 - **Clips** are welcome here, because system models can have `idle` (a game template should not). The Mega Drive card in the console theme has a `focused` clip that inserts a cartridge, and the Switch's slides a Joy-Con up its rail.
 
