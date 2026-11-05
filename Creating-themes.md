@@ -62,7 +62,7 @@ name = "My theme"
 
 Make it your own a piece at a time. Memory Card's game templates are free for you to use by name, so you can restyle the look without modelling anything:
 
-`dvd_case`, `jewel_case`, `psx_jewel_case`, `cartridge_box`, `gameboy_box`, `generic_box_spine`, `generic_box_top_spine`, `generic_box_logo`, `snes_box_horizontal`, `snes_box_vertical`, `clamshell`, `megadrive_clamshell`, `umd_case`, `switch_case`, `arcade_cabinet`, `crt_tv_90s`, `flat_cover`, `flat_screenshot`.
+`dvd_case`, `jewel_case`, `psx_jewel_case`, `cartridge_box`, `gameboy_box`, `generic_box_spine`, `generic_box_top_spine`, `generic_box_logo`, `snes_box_horizontal`, `snes_box_vertical`, `clamshell`, `megadrive_clamshell`, `ps2_clamshell`, `ps2_clamshell_blue`, `psp_clamshell`, `umd_case`, `switch_case`, `arcade_cabinet`, `crt_tv_90s`, `flat_cover`, `flat_screenshot`.
 
 ```toml
 name = "Dark mode"
@@ -309,7 +309,7 @@ A game template is the model every game in a system is drawn on. It is built onc
 
 **Material count and textures:** at most 4 materials and 2 base colour textures. For a box that is typically `cover`, `back`, `spine` and `case`.
 
-**Where a slot is shown larger than usual:** the player can bring a game up close (R3), when its front is about 90% of the window's height. Any texture you author on the template, and the front's art, should hold up at that size.
+**Where a slot is shown larger than usual:** the player can bring a game up close (R3), when its front is about 75% of the window's height. Any texture you author on the template, and the front's art, should hold up at that size.
 
 ### Boxes shaped by their art (`shape = "media"`)
 
