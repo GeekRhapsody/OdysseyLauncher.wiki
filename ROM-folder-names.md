@@ -8,7 +8,7 @@ The names are the same ones [ES-DE](https://es-de.org/) and RetroBat use, so a c
 
 1. Every system looks in `{rom_root}/<folder name>`. The ROM root (`rom_root` under `[paths]` in `settings.toml`) is the `ROMs` folder in your home folder by default, so Mega Drive games go in `C:\Users\<you>\ROMs\megadrive`. You can change the ROM root in the settings.
 2. If that folder doesn't exist, the launcher tries the system's **alternative names** (the third column below), in the order listed, and uses the first folder that exists.
-3. A system with `rom_dirs` (in your `systems.toml`, or set in Settings, ROM folders) uses those folders instead and ignores the default names. They can be anywhere, including a network share, and there can be several.
+3. A system with `rom_dirs` (in your `systems.toml`, or set in Settings, Systems, then the system) uses those folders instead and ignores the default names. They can be anywhere, including a network share, and there can be several.
 
 Use lower-case folder names. Windows doesn't tell the cases apart, but Linux does.
 
@@ -214,6 +214,6 @@ To keep a system's games somewhere else, add it to your `systems.toml` (in the l
 rom_dirs = ["E:/Sega/Mega Drive", "F:/More Mega Drive"]
 ```
 
-Use forward slashes in Windows paths, or single quotes. Settings, ROM folders does the same with a folder picker.
+Use forward slashes in Windows paths, or single quotes. A system's page in Settings, Systems does the same with a folder picker.
 
 The names on this page come from [`systems.toml`](https://github.com/GeekRhapsody/OdysseyLauncher/blob/main/src/Launcher.Core/Defaults/systems.toml) in the launcher's source. If a system is missing or a name differs from ES-DE's, please open an issue.

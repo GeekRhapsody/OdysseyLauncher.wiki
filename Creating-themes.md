@@ -37,7 +37,7 @@ So a theme called `neon-arcade` has its manifest at `%APPDATA%\OdysseyLauncher\t
 
 Then pick it:
 
-- **Settings:** press Menu on a controller (or Escape on the keyboard) on the systems screen, then choose it under **Theme**. It applies straight away and is remembered.
+- **Settings:** press Menu on a controller (or Escape on the keyboard) on the systems screen, then choose it under **Appearance**, **Theme**. It applies straight away and is remembered.
 - **T** on the keyboard switches to the next theme until the launcher closes, which is handy for a quick look while you work.
 - Or edit `settings.toml` yourself:
 
@@ -506,7 +506,7 @@ It prints the triangle, material and texture counts against the budget, the slot
 
 ## Sharing your theme
 
-The launcher can download themes itself (Settings, Look, **Download themes**: see [Downloading themes](Downloading-themes)). The list it offers is [GeekRhapsody/odyssey-themes](https://github.com/GeekRhapsody/odyssey-themes), and every theme on it is tested before it's added. To get yours on it:
+The launcher can download themes itself (Settings, Appearance, **Download themes**: see [Downloading themes](Downloading-themes)). The list it offers is [GeekRhapsody/odyssey-themes](https://github.com/GeekRhapsody/odyssey-themes), and every theme on it is tested before it's added. To get yours on it:
 
 1. **Give it a git repository of its own**, with `theme.toml` at the top: the repository is the theme folder. A theme in a subfolder isn't found.
 2. **Pick its id**: the folder it's installed in, in lower-case letters, digits, `_` and `-`, and not `memory-card`, `console` or `slab`.

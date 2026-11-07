@@ -4,7 +4,7 @@ Odyssey Launcher can get themes for you, keep them up to date and remove them, w
 
 ## Opening it
 
-Press Menu on a controller (or Escape on the keyboard) on the systems screen, then choose **Download themes** under **Look**.
+Press Menu on a controller (or Escape on the keyboard) on the systems screen, then choose **Appearance**, then **Download themes**.
 
 The list from last time shows straight away, and the launcher then checks for new themes and updates. That's the only time it goes online for themes: never when it starts. Without a network connection you see the list from last time, with a line saying it couldn't be brought up to date.
 
@@ -25,8 +25,8 @@ A theme shown faded is leaving the list soon. If the launcher is older than the 
 The other buttons:
 
 - **X**: the theme's details: its description, version, what it brings (system cards, game templates, its own menus, videos), where it comes from, the folder it's in, and its screenshots. **A** on a screenshot shows it full screen; left and right go through them.
-- **Y**: removes it, after asking. The theme you're using can't be removed: choose another under **Theme** first.
-- **B**: back. A download carries on with its progress card at the top right; you can cancel it from the settings' Library section.
+- **Y**: removes it, after asking. The theme you're using can't be removed: choose another under **Appearance**, **Theme** first.
+- **B**: back. A download carries on with its progress card at the top right; you can cancel it from its row at the top of the settings.
 
 One theme downloads at a time.
 
