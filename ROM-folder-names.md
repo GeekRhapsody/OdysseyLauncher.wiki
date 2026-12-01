@@ -28,10 +28,14 @@ These three hold shortcuts rather than ROMs: `.lnk`, `.url`, `.bat` and `.cmd` f
 
 These three have no folder. The launcher makes them from your favourites, your play history and every game it found.
 
+## Regional versions
+
+The Dreamcast (NA/JP), the Sega CD and Mega-CD (JP), and the Super Famicom have folders of their own, as their games are different releases. By default their games show in their main system's card (the Dreamcast's, the Mega-CD's or the SNES's). To give each one a card of its own, turn off Settings, Appearance, Group regional variants.
+
 ## All systems
 
 
-There are 169 built-in systems, sorted by name.
+There are 174 built-in systems, sorted by name.
 
 | System | Folder name | Alternative names |
 |---|---|---|
@@ -83,6 +87,7 @@ There are 169 built-in systems, sorted by name.
 | DOS | `dos` | - |
 | Dragon Data Dragon 32 | `dragon32` | - |
 | Dreamcast | `dreamcast` | `dc` |
+| Dreamcast (NA/JP) | `dreamcastnajp` | - |
 | EasyRPG Game Engine | `easyrpg` | - |
 | Electron | `electron` | - |
 | Emerson Arcadia 2001 | `arcadia` | - |
@@ -114,6 +119,8 @@ There are 169 built-in systems, sorted by name.
 | Master System | `mastersystem` | `sms`, `mark3` |
 | Mega Drive | `megadrive` | `genesis`, `md`, `megadrivejp` |
 | Mega Duck | `megaduck` | - |
+| Mega-CD | `megacd` | - |
+| Mega-CD (JP) | `megacdjp` | - |
 | Model 2 | `model2` | - |
 | Model 3 | `model3` | - |
 | MSX | `msx` | - |
@@ -160,7 +167,7 @@ There are 169 built-in systems, sorted by name.
 | Satellaview | `satellaview` | - |
 | Saturn | `saturn` | `saturnjp` |
 | ScummVM | `scummvm` | - |
-| Sega CD / Mega-CD | `segacd` | `megacd`, `megacdjp` |
+| Sega CD | `segacd` | - |
 | SG-1000 | `sg-1000` | - |
 | Sharp X1 | `x1` | - |
 | Sharp X68000 | `x68000` | - |
@@ -172,10 +179,12 @@ There are 169 built-in systems, sorted by name.
 | Steam | `steam` | - |
 | SuFami Turbo | `sufami` | - |
 | Super A'Can | `supracan` | - |
+| Super Famicom | `sfc` | `superfamicom` |
 | Super Game Boy | `sgb` | - |
-| Super Nintendo Entertainment System | `snes` | `sfc`, `superfamicom`, `snesna` |
+| Super Nintendo Entertainment System | `snes` | `snesna` |
 | SuperGrafx | `supergrafx` | - |
 | Switch | `switch` | - |
+| Switch 2 | `switch2` | - |
 | Symbian | `symbian` | - |
 | Tandy Color Computer | `coco` | - |
 | Tandy TRS-80 | `trs-80` | - |

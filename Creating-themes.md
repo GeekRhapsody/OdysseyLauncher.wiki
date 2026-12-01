@@ -62,7 +62,7 @@ name = "My theme"
 
 Make it your own a piece at a time. Memory Card's game templates are free for you to use by name, so you can restyle the look without modelling anything:
 
-`dvd_case`, `jewel_case`, `psx_jewel_case`, `cartridge_box`, `gameboy_box`, `generic_box_spine`, `generic_box_top_spine`, `generic_box_logo`, `snes_box_horizontal`, `snes_box_vertical`, `clamshell`, `clamshell_white`, `clamshell_teal`, `clamshell_green`, `megadrive_clamshell`, `ps2_clamshell`, `ps2_clamshell_blue`, `psp_clamshell`, `umd_case`, `switch_case`, `arcade_cabinet`, `crt_tv_90s`, `flat_cover`, `flat_screenshot`.
+`dvd_case`, `jewel_case`, `psx_jewel_case`, `cartridge_box`, `gameboy_box`, `generic_box_spine`, `generic_box_top_spine`, `generic_box_logo`, `snes_box_horizontal`, `snes_box_vertical`, `clamshell`, `clamshell_white`, `clamshell_teal`, `clamshell_green`, `clamshell_red`, `megadrive_clamshell`, `ps2_clamshell`, `ps2_clamshell_blue`, `psp_clamshell`, `umd_case`, `switch_case`, `arcade_cabinet`, `crt_tv_90s`, `flat_cover`, `flat_screenshot`.
 
 ```toml
 name = "Dark mode"
@@ -326,7 +326,7 @@ To make a model for it:
 - A spine on the top and bottom: map the top's UVs left to right with the front at the image's bottom edge, and the bottom's with the front at its top edge.
 - A model **with animation clips keeps its own shape** (with a warning).
 
-The built-in `generic_box_spine`, `generic_box_logo`, `generic_box_top_spine`, `clamshell` (and its colours, `clamshell_white`, `clamshell_teal` and `clamshell_green`), `flat_cover` and `flat_screenshot` do this. Their models are good ones to open in Blender.
+The built-in `generic_box_spine`, `generic_box_logo`, `generic_box_top_spine`, `clamshell` (and its colours, `clamshell_white`, `clamshell_teal`, `clamshell_green` and `clamshell_red`), `flat_cover` and `flat_screenshot` do this. Their models are good ones to open in Blender.
 
 ### Playing the game's video (`video`)
 
