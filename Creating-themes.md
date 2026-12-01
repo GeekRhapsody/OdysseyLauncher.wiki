@@ -322,7 +322,7 @@ To make a model for it:
 
 - It must have a `cover` material, or else a `screenshot` one, or the key is ignored with a warning.
 - Make `cover`, `back` and `spine` whole faces of the box.
-- The launcher moves each half of the model (left and right, top and bottom, front and back) outward or inward. Nothing is stretched, so corners and bevels keep their size. **Keep vertices off the centre planes** (x = 0, z = 0 and half the height), and keep corner and bevel detail near the edges.
+- The launcher moves each half of the model (left and right, top and bottom, front and back) outward or inward. Nothing is stretched, so corners and bevels keep their size. **Keep vertices off the centre planes** (x = 0, z = 0 and half the height), and keep corner and bevel detail near the edges. One exception: a seam round the middle of the depth, as on the clamshells. Vertices within 0.002 of z = 0 stay where they are, so a seam that narrow keeps its width.
 - A spine on the top and bottom: map the top's UVs left to right with the front at the image's bottom edge, and the bottom's with the front at its top edge.
 - A model **with animation clips keeps its own shape** (with a warning).
 
