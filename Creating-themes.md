@@ -275,7 +275,7 @@ A model can have up to three animation clips. The **names matter**: they are how
 
 - Any other clip name is ignored (and listed in the log).
 - Clips can move, rotate and scale nodes. To animate a part, make it a **separate object**: the sample TV's aerials are separate objects, and the console theme's Mega Drive cartridge and the Switch's Joy-Con slide the same way. Skins (at most 64 joints) and shape keys (at most 8 per mesh) are carried through too but are untested on a real model, so check them in the launcher.
-- **Start and end near the rest pose.** While a `focused` or `launch` clip is playing the item is blended back to its rest pose afterwards, so a clip that ends somewhere else will visibly jump.
+- **Start and end a `focused` clip near the rest pose.** The item is blended back to its rest pose afterwards, so a clip that ends somewhere else will visibly jump. A `launch` clip can end anywhere: the screen goes dark when it ends, and the item closes back up as you return from the game (Memory Card's `saturn_jewel_case` ends open, its disc out).
 - Keep a `launch` clip **under 2 seconds**; the emulator starts then regardless.
 - If a state has no clip, the grid adds its own motion: a gentle bob for idle, a sway for focused, and a spin towards the camera for launch. The grid always lifts and enlarges the focused item as well. A `focused` clip replaces the sway, and a `launch` clip replaces the spin. Your theme's `[motion]` sets how far the sway and the bob go.
 - **Idle clips cost performance on game templates.** Game templates are drawn in batches (one draw call for every game using the template). A template with an `idle` clip can't be batched: every game plays its own, so each is drawn on its own, for up to 64 on screen. Give **game templates `focused` and `launch` clips only**, and keep `idle` clips for system models.
@@ -307,7 +307,7 @@ A game template is the model every game in a system is drawn on. It is built onc
    game_template = "my_box"
    ```
 
-**Material count and textures:** at most 4 materials and 2 base colour textures. For a box that is typically `cover`, `back`, `spine` and `case`.
+**Material count and textures:** at most 5 materials (4 for a per-game model) and 2 base colour textures. For a box that is typically `cover`, `back`, `spine` and `case`; the fifth is for one more slot, such as a disc's `label` that a launch animation shows.
 
 **Where a slot is shown larger than usual:** the player can bring a game up close (R3), when its front is about 75% of the window's height. Any texture you author on the template, and the front's art, should hold up at that size.
 
@@ -426,7 +426,7 @@ Advice:
 - **Don't bake strong shadows or reflections into textures.** The theme's lights move the shading, and the base colour is multiplied by them. Roughness is honoured, but metallic, normal and emissive are not (yet), so don't plan on them.
 - **Strip unused maps.** Normal, roughness, occlusion and emissive maps aren't drawn, so exporting them only bloats the file (the repository's `tools/console-models/strip_maps.py` stripped a console from 13.2 MB to 5.4 MB).
 - **Don't use idle clips on game templates.** See [Animation names](#animation-names).
-- **Keep a `launch` clip short** (under 2 seconds) and ending near the rest pose.
+- **Keep a `launch` clip short** (under 2 seconds).
 - **Keep models roughly 1 m**, with the origin at the bottom centre. Anything off by more than 10× is flagged.
 - **Weigh the front's art.** A game's cover is streamed in at 512², so there's no point authoring a larger fallback on the front face.
 
@@ -484,7 +484,7 @@ It prints the triangle, material and texture counts against the budget, the slot
 - `theme.toml` loads with no errors or warnings;
 - every model passes `inspect-model` with no warnings;
 - each slot shows art the right way up and not stretched;
-- `focused` and `launch` clips return to the rest pose;
+- the `focused` clip returns to the rest pose;
 - scrolling a big system is as smooth as with Memory Card (`--theme=memory-card`).
 
 ## Troubleshooting
