@@ -30,12 +30,12 @@ These three have no folder. The launcher makes them from your favourites, your p
 
 ## Regional versions
 
-The Dreamcast (NA/JP), the Sega CD and Mega-CD (JP), and the Super Famicom have folders of their own, as their games are different releases. By default their games show in their main system's card (the Dreamcast's, the Mega-CD's or the SNES's). To give each one a card of its own, turn off Settings, Appearance, Group regional variants.
+The Dreamcast (NA/JP), the Sega CD and Mega-CD (JP), the Super Famicom and the Saturn (JP) have folders of their own, as their games are different releases. By default their games show in their main system's card (the Dreamcast's, the Mega-CD's, the SNES's or the Saturn's). To give each one a card of its own, turn off Settings, Appearance, Group regional variants.
 
 ## All systems
 
 
-There are 174 built-in systems, sorted by name.
+There are 175 built-in systems, sorted by name.
 
 | System | Folder name | Alternative names |
 |---|---|---|
@@ -165,7 +165,8 @@ There are 174 built-in systems, sorted by name.
 | Quake | `quake` | - |
 | SAM Coupé | `samcoupe` | - |
 | Satellaview | `satellaview` | - |
-| Saturn | `saturn` | `saturnjp` |
+| Saturn | `saturn` | - |
+| Saturn (JP) | `saturnjp` | - |
 | ScummVM | `scummvm` | - |
 | Sega CD | `segacd` | - |
 | SG-1000 | `sg-1000` | - |
