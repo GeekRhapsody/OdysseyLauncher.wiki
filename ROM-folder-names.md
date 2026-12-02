@@ -2,7 +2,6 @@
 
 Odyssey Launcher finds each system's games in a folder named after the system. This page lists the folder name for every built-in system.
 
-The names are the same ones [ES-DE](https://es-de.org/) and RetroBat use, so a collection you already have for either works without moving any files.
 
 ## How the launcher finds a system's games
 
@@ -12,7 +11,7 @@ The names are the same ones [ES-DE](https://es-de.org/) and RetroBat use, so a c
 
 Use lower-case folder names. Windows doesn't tell the cases apart, but Linux does.
 
-A game can sit directly in the system's folder or in a subfolder of it. Only files with the system's file types are listed, and `.m3u`, `.cue` and `.gdi` files group a multi-disc or multi-track game into one entry. On PlayStation 3, 4 and 5 a game is a folder, named with the system's file type (`Bloodborne.ps4`, `Astro's Playroom.ps5`): the launcher lists it as one game and hands the emulator the folder. PlayStation Vita games are `.vpk` or `.zip` packages, game folders named `<game>.psvita`, or ES-DE's `.psvita` files holding a title id: Vita3K installs a package or folder on its first launch, and after that the launcher starts the installed game by its title id, read from the file's name (`Gravity Rush (Europe) [PCSF00024].vpk`) or from the game itself. Each system's file types are in [`systems.toml`](https://github.com/GeekRhapsody/OdysseyLauncher/blob/main/src/Launcher.Core/Defaults/systems.toml).
+A game can sit directly in the system's folder or in a subfolder of it. Only files with the system's file types are listed, and `.m3u`, `.cue` and `.gdi` files group a multi-disc or multi-track game into one entry. On PlayStation 3, 4 and 5 a game is a folder, named with the system's file type (`Bloodborne.ps4`, `Astro's Playroom.ps5`): the launcher lists it as one game and hands the emulator the folder. PlayStation Vita games are `.vpk` or `.zip` packages, game folders named `<game>.psvita`, or `.psvita` files holding a title id: Vita3K installs a package or folder on its first launch, and after that the launcher starts the installed game by its title id, read from the file's name (`Gravity Rush (Europe) [PCSF00024].vpk`) or from the game itself. Each system's file types are in [`systems.toml`](https://github.com/GeekRhapsody/OdysseyLauncher/blob/main/src/Launcher.Core/Defaults/systems.toml).
 
 Systems with no games are hidden from the systems grid, unless you set `hide_empty_systems = false` under `[display]` in `settings.toml`.
 
@@ -226,4 +225,4 @@ rom_dirs = ["E:/Sega/Mega Drive", "F:/More Mega Drive"]
 
 Use forward slashes in Windows paths, or single quotes. A system's page in Settings, Systems does the same with a folder picker.
 
-The names on this page come from [`systems.toml`](https://github.com/GeekRhapsody/OdysseyLauncher/blob/main/src/Launcher.Core/Defaults/systems.toml) in the launcher's source. If a system is missing or a name differs from ES-DE's, please open an issue.
+The names on this page come from [`systems.toml`](https://github.com/GeekRhapsody/OdysseyLauncher/blob/main/src/Launcher.Core/Defaults/systems.toml) in the launcher's source. If a system is missing or its folder name is wrong, please open an issue.
