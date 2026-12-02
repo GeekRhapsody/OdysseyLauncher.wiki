@@ -1,6 +1,6 @@
 # Downloading themes
 
-Odyssey Launcher can get themes for you, keep them up to date and remove them, without leaving the launcher, like ES-DE's theme downloader. The themes come from a list the launcher's author keeps, [GeekRhapsody/odyssey-themes](https://github.com/GeekRhapsody/odyssey-themes), and each one is tested before it's added. After that, each theme's updates come straight from its author.
+Odyssey Launcher can get themes for you, keep them up to date and remove them, without leaving the launcher. The themes come from a list the launcher's author keeps, [GeekRhapsody/odyssey-themes](https://github.com/GeekRhapsody/odyssey-themes), and each one is tested before it's added. After that, each theme's updates come straight from its author.
 
 ## Opening it
 
