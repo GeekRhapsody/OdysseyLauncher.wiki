@@ -51,7 +51,7 @@ There are 175 built-in systems, sorted by name.
 | Amstrad CPC | `amstradcpc` | - |
 | Amstrad GX4000 | `gx4000` | - |
 | Apple II | `apple2` | - |
-| Apple IIGS | `apple2gs` | - |
+| Apple IIGS | `apple2gs` | `apple-iigs` |
 | Apple Macintosh | `macintosh` | - |
 | Arcade | `arcade` | - |
 | Archimedes | `archimedes` | - |
@@ -64,7 +64,7 @@ There are 175 built-in systems, sorted by name.
 | Atari Jaguar CD | `atarijaguarcd` | - |
 | Atari Lynx | `atarilynx` | - |
 | Atari ST | `atarist` | - |
-| Atari XE | `atarixe` | - |
+| Atari XE | `atarixe` | `atari-xegs` |
 | Atomiswave | `atomiswave` | - |
 | Bally Astrocade | `astrocade` | `astrocde` |
 | Capcom Play System | `cps` | - |
@@ -86,7 +86,7 @@ There are 175 built-in systems, sorted by name.
 | Desktop Apps | `desktop` | - |
 | Doom | `doom` | - |
 | DOS | `dos` | - |
-| Dragon Data Dragon 32 | `dragon32` | - |
+| Dragon Data Dragon 32 | `dragon32` | `dragon-32-slash-64` |
 | Dreamcast | `dreamcast` | `dc`, `dreamcastnajp` |
 | EasyRPG Game Engine | `easyrpg` | - |
 | Electron | `electron` | - |
@@ -112,7 +112,7 @@ There are 175 built-in systems, sorted by name.
 | Infocom Z-machine | `zmachine` | - |
 | Intellivision | `intellivision` | - |
 | Java 2 Micro Edition (J2ME) | `j2me` | - |
-| LCD Handheld Games | `lcdgames` | - |
+| LCD Handheld Games | `lcdgames` | `handheld-electronic-lcd` |
 | LowRes NX Fantasy Console | `lowresnx` | - |
 | Lutro Game Engine | `lutro` | - |
 | M.U.G.E.N Game Engine | `mugen` | - |
@@ -126,7 +126,7 @@ There are 175 built-in systems, sorted by name.
 | MSX | `msx` | - |
 | MSX Turbo R | `msxturbor` | - |
 | MSX1 | `msx1` | - |
-| MSX2 | `msx2` | - |
+| MSX2 | `msx2` | `msx2plus` |
 | Multi Emulator Super System | `mess` | - |
 | Multivision | `multivision` | - |
 | N-Gage | `ngage` | - |
@@ -172,7 +172,7 @@ There are 175 built-in systems, sorted by name.
 | Sharp X1 | `x1` | - |
 | Sharp X68000 | `x68000` | - |
 | Sinclair ZX Spectrum | `zxspectrum` | - |
-| Sinclair ZX Spectrum Next | `zxnext` | - |
+| Sinclair ZX Spectrum Next | `zxnext` | `zx-spectrum-next` |
 | Sinclair ZX81 | `zx81` | - |
 | Solarus Game Engine | `solarus` | - |
 | Spectravideo | `spectravideo` | - |
@@ -190,7 +190,7 @@ There are 175 built-in systems, sorted by name.
 | Tangerine Computer Systems Oric | `oric` | - |
 | Tano Dragon | `tanodragon` | - |
 | Texas Instruments TI-99 | `ti99` | - |
-| Thomson MO/TO Series | `moto` | - |
+| Thomson MO/TO Series | `moto` | `thomson-mo5`, `thomson-to` |
 | Thomson TO8 | `to8` | - |
 | TIC-80 Fantasy Computer | `tic80` | - |
 | Titan Video Game System | `stv` | - |
@@ -207,7 +207,7 @@ There are 175 built-in systems, sorted by name.
 | Wii U | `wiiu` | - |
 | Windows | `windows` | `win` |
 | Windows 3.x | `windows3x` | - |
-| Windows 9x | `windows9x` | - |
+| Windows 9x | `windows9x` | `win9x` |
 | WonderSwan | `wonderswan` | - |
 | WonderSwan Color | `wonderswancolor` | - |
 | Xbox | `xbox` | - |
