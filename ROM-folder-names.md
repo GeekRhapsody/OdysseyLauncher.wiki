@@ -104,6 +104,7 @@ There are 175 built-in systems, sorted by name.
 | Game Gear | `gamegear` | - |
 | Game.com | `gamecom` | - |
 | GameCube | `gc` | `gamecube` |
+| GamePark GP32 | `gp32` | - |
 | Google Android | `android` | - |
 | Hartung Game Master | `gmaster` | - |
 | IBM PC | `pc` | - |
