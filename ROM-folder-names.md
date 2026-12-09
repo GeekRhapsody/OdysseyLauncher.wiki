@@ -19,7 +19,7 @@ Systems with no games are hidden from the systems grid, unless you set `hide_emp
 
 These three hold shortcuts rather than ROMs: `.lnk`, `.url`, `.bat` and `.cmd` files (not `.exe`, so a game's own folder doesn't list its uninstaller and tools).
 
-- `windows`: shortcuts to Windows games and programs.
+- `windows` (or `win`, RomM's name for it): shortcuts to Windows games and programs.
 - `steam`: the `.url` files Steam makes (Manage, Add desktop shortcut). They are handed to Steam, and the launcher follows the game until it ends.
 - `desktop`: shortcuts to programs that aren't games.
 
@@ -205,7 +205,7 @@ There are 175 built-in systems, sorted by name.
 | Watara Supervision | `supervision` | - |
 | Wii | `wii` | - |
 | Wii U | `wiiu` | - |
-| Windows | `windows` | - |
+| Windows | `windows` | `win` |
 | Windows 3.x | `windows3x` | - |
 | Windows 9x | `windows9x` | - |
 | WonderSwan | `wonderswan` | - |
