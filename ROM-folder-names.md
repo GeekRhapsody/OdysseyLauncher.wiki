@@ -29,7 +29,9 @@ These three have no folder. The launcher makes them from your favourites, your p
 
 ## Regional versions
 
-The Dreamcast (NA/JP), the Sega CD and Mega-CD (JP), the Super Famicom and the Saturn (JP) have folders of their own, as their games are different releases. By default their games show in their main system's card (the Dreamcast's, the Mega-CD's, the SNES's or the Saturn's). To give each one a card of its own, turn off Settings, Appearance, Group regional variants.
+A system's games from every region go in its one folder. Each game is shown in its own region's box, going by the region in its file name, such as `(Japan)` or `(USA)`: a Japanese Saturn game in a CD jewel case, a Japanese SNES game in the Super Famicom's tall box. The Sega CD is a system of its own, with its own folder.
+
+Until 2026-12-09 the Dreamcast (NA/JP), the Mega-CD (JP), the Super Famicom and the Saturn (JP) were systems of their own. Their folder names (`dreamcastnajp`, `megacdjp`, `sfc`, `superfamicom`, `saturnjp`) are now alternative names of the Dreamcast, the Mega-CD, the SNES and the Saturn. Like any alternative name, such a folder is used only when the system's own folder doesn't exist, so move its games into the system's folder.
 
 ## All systems
 
@@ -85,8 +87,7 @@ There are 175 built-in systems, sorted by name.
 | Doom | `doom` | - |
 | DOS | `dos` | - |
 | Dragon Data Dragon 32 | `dragon32` | - |
-| Dreamcast | `dreamcast` | `dc` |
-| Dreamcast (NA/JP) | `dreamcastnajp` | - |
+| Dreamcast | `dreamcast` | `dc`, `dreamcastnajp` |
 | EasyRPG Game Engine | `easyrpg` | - |
 | Electron | `electron` | - |
 | Emerson Arcadia 2001 | `arcadia` | - |
@@ -119,8 +120,7 @@ There are 175 built-in systems, sorted by name.
 | Master System | `mastersystem` | `sms`, `mark3` |
 | Mega Drive | `megadrive` | `genesis`, `md`, `megadrivejp` |
 | Mega Duck | `megaduck` | - |
-| Mega-CD | `megacd` | - |
-| Mega-CD (JP) | `megacdjp` | - |
+| Mega-CD | `megacd` | `megacdjp` |
 | Model 2 | `model2` | - |
 | Model 3 | `model3` | - |
 | MSX | `msx` | - |
@@ -165,8 +165,7 @@ There are 175 built-in systems, sorted by name.
 | Quake | `quake` | - |
 | SAM Coupé | `samcoupe` | - |
 | Satellaview | `satellaview` | - |
-| Saturn | `saturn` | - |
-| Saturn (JP) | `saturnjp` | - |
+| Saturn | `saturn` | `saturnjp` |
 | ScummVM | `scummvm` | - |
 | Sega CD | `segacd` | - |
 | SG-1000 | `sg-1000` | - |
@@ -180,9 +179,8 @@ There are 175 built-in systems, sorted by name.
 | Steam | `steam` | - |
 | SuFami Turbo | `sufami` | - |
 | Super A'Can | `supracan` | - |
-| Super Famicom | `sfc` | `superfamicom` |
 | Super Game Boy | `sgb` | - |
-| Super Nintendo Entertainment System | `snes` | `snesna` |
+| Super Nintendo Entertainment System | `snes` | `snesna`, `sfc`, `superfamicom` |
 | SuperGrafx | `supergrafx` | - |
 | Switch | `switch` | - |
 | Switch 2 | `switch2` | - |

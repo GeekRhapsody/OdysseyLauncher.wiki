@@ -158,6 +158,9 @@ game_template = "crt_tv"
 logo = "art/ps2.png"                     # default: logos/ps2.png (.jpg, .jpeg, .webp)
 video = "videos/ps2.mp4"                 # an MP4 the card plays on its `video` material while focused; needs model
 
+[systems.ps2.region_templates]           # optional: a template for one region's games (ScreenScraper's region codes)
+jp = "jewel_case"
+
 [systems.ps2.look.background]            # the look while ps2's games are shown; replaces the theme's block whole
 top_left     = "#1E2A4E"
 top_right    = "#3A2418"
@@ -183,6 +186,7 @@ idle_bob = 1.0                           # the other items' bob: 0 to 3 times th
 - **`[ui.menu]`** styles the menus: the settings, the options and details screens, the power menu, dialogs, the on-screen keyboard, the file pickers and the progress cards. The text over the grids takes the same colours: the line under the focused system's or game's name (top left), the glow round the focused name in the grids with labels, and the list layout's titles and highlight. The name itself stays white, and the hints along the bottom of every screen, the menus' too, take its colour, with a dark outline round the words and the button icons so they read over bright art. The status icons and the titles on cards keep the launcher's look. Set any of `background`, `text` and `accent` and every other colour is mixed from those three; set none and the menus and the text over the grids stay exactly as the launcher draws them. Keep the text light on a dark background (or dark on a light one). Green, amber and red mean the same in every theme.
 - **`[motion]`** sets how lively the grid is, for models without their own clips: `focus_sway` is how far the focused item swings from side to side (showing its spine), and `idle_bob` how far every other item floats up and down. 1 is the launcher's own, 0.5 half, 2 twice, and 0 none (the focused item then faces you). A calmer or livelier theme runs just as fast.
 - **A menu font** loads in the background when the theme is chosen, so the menus switch to it a moment later. The menus are laid out for the default font, so a much wider font can cut titles short; check with `--open=settings` (see [Testing](#testing)). A font over 4 MB (one with every Chinese, Japanese and Korean character, say) is refused, and the default font is used. Characters your font lacks are drawn in a system font.
+- **`region_templates`** gives a region's games another box than the system's, as Japanese Saturn games came in a CD jewel case. The keys are ScreenScraper's region codes, in lower case (`jp`, `us`, `eu`, `wor`, `kr`, `asi`...). A game's regions come from its file name, such as `(Japan)` or `(USA, Europe)`, or from your RomM server for its games with none. A game takes a region's template only when all its regions have the same one, so a `(USA, Europe)` game whose `us` has a template and `eu` doesn't keeps the system's. Memory Card gives Japanese Saturn, SNES and Mega-CD games and North American and Japanese Dreamcast games their own boxes; if your theme sets a system's `game_template`, every region gets it unless you give that system its own `region_templates` too.
 - A `[templates.<id>]` table that uses the id of one of Memory Card's templates **extends** it: each key you leave out is Memory Card's. This keeps the DVD case and changes only its back:
 
   ```toml
@@ -198,10 +202,12 @@ For each game, the launcher uses the first of these that exists and loads:
 2. The template the user picked for that game in its options.
 3. The user's template for the system (`%APPDATA%\OdysseyLauncher\models\templates\<system>.glb`).
 4. The user's `game_model` for the system in `systems.toml`.
-5. Your theme's `[systems.<id>] game_template`.
-6. Your theme's `[defaults] game_template`.
-7. Memory Card's template for that system.
-8. Memory Card's default template.
+5. Your theme's `[systems.<id>.region_templates]` template for the game's region.
+6. Your theme's `[systems.<id>] game_template`.
+7. Your theme's `[defaults] game_template`.
+8. Memory Card's region template for that system and the game's region.
+9. Memory Card's template for that system.
+10. Memory Card's default template.
 
 For a system's card: the user's `%APPDATA%\OdysseyLauncher\models\systems\<system>.glb`, then your `[systems.<id>] model`, then your `[defaults] system_model`, then Memory Card's generic slab. Favourites, Recently played and All games work the same way with the ids `favourites`, `recently_played` and `all_games`: `[systems.favourites] model = "..."` gives that card a model of its own (the Console theme's Power Star), and their games keep their own systems' templates.
 
