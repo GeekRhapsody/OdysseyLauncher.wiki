@@ -62,7 +62,7 @@ name = "My theme"
 
 Make it your own a piece at a time. Memory Card's game templates are free for you to use by name, so you can restyle the look without modelling anything:
 
-`dvd_case`, `jewel_case`, `psx_jewel_case`, `saturn_jewel_case`, `dreamcast_jewel_case`, `megacd_case`, `segacd_case`, `cartridge_box`, `gameboy_box`, `generic_box_spine`, `generic_box_top_spine`, `generic_box_logo`, `snes_box_horizontal`, `snes_box_vertical`, `clamshell`, `clamshell_white`, `clamshell_teal`, `clamshell_green`, `clamshell_red`, `megadrive_clamshell`, `ps2_clamshell`, `ps2_clamshell_blue`, `psp_clamshell`, `umd_case`, `switch_case`, `arcade_cabinet`, `crt_tv_90s`, `flat_cover`, `flat_screenshot`.
+`dvd_case`, `jewel_case`, `psx_jewel_case`, `saturn_jewel_case`, `dreamcast_jewel_case`, `megacd_case`, `segacd_case`, `cartridge_box`, `gameboy_box`, `generic_box_spine`, `generic_box_top_spine`, `generic_box_logo`, `snes_box_horizontal`, `snes_box_vertical`, `fds_case`, `clamshell`, `clamshell_white`, `clamshell_teal`, `clamshell_green`, `clamshell_red`, `megadrive_clamshell`, `ps2_clamshell`, `ps2_clamshell_blue`, `psp_clamshell`, `umd_case`, `switch_case`, `arcade_cabinet`, `crt_tv_90s`, `flat_cover`, `flat_screenshot`.
 
 ```toml
 name = "Dark mode"
@@ -221,12 +221,21 @@ A model that is missing, broken or too heavy is skipped, and the next one is use
 | Units and axes | glTF's: metres, **+Y up**, the **front of the model facing +Z** (towards the viewer). |
 | Origin | The **bottom centre**: the model stands on y = 0, and spins about the vertical axis through the origin. |
 | Size | About 1 m on its largest side. The launcher fits every model to its cell, so you needn't be exact, but anything more than 10× off gets a "wrong units?" warning. |
-| Drawn today | Base colour (colour and texture), roughness, vertex colours, and the slot names. |
-| Ignored today | Metallic, normal maps, emissive, unlit, alpha (transparency), texture transforms and double-sided. The model looks the same without them, just flatter, so don't rely on them. |
+| Drawn today | Base colour (colour and texture), roughness, vertex colours, the slot names, and see-through materials (alpha **Blend**: see below). |
+| Ignored today | Metallic, normal maps, emissive, unlit, alpha masks (alpha Clip or Mask: drawn solid), texture transforms and double-sided. The model looks the same without them, just flatter, so don't rely on them. |
 | Ignored always | Cameras, lights in the file (the theme's lights are the only lights), extra scenes, and animation clips with other names. |
 | Textures | Base colour textures only. Every texture is drawn at **most 1024 pixels on its longer side**; larger ones are scaled down when loaded. |
 
-Every model is drawn with the launcher's one item shader, so nothing a theme ships can slow the renderer beyond its triangles and textures.
+Every model is drawn with the launcher's one item shader, so nothing a theme ships can slow the renderer beyond its triangles, its textures and its see-through materials.
+
+### See-through materials
+
+Clear plastic, glass or a smoky case can be see-through. Give the material an alpha below 1, or an image with transparent parts, and set its blending to **Blended** (in Blender 4.2 and later, the material's Render Method; before that, Blend Mode: Alpha Blend), so the exporter writes alpha mode Blend. How much it hides of what's behind it is its alpha times its image's, so one image can hold solid stickers next to clear plastic. Memory Card's Famicom Disk System case is an example: a smoky box with the disk card's clear case inside it.
+
+- **Art slots are always solid.** A `cover`, `back` or any other slot ignores its alpha, so art never shows through.
+- See-through parts are drawn after everything solid, blended over it. Model what's behind them: an empty see-through box shows the background.
+- **Back faces aren't drawn**, so you see through one layer of a closed shape, its near side. See-through faces blend in the order the file has them: export the inner ones first and the outer ones (a box round them) last.
+- A template with see-through materials is drawn twice (once for its solid parts, once for its see-through ones), still batched for all its games. Templates without them are drawn exactly as before, so use them only where they show.
 
 Models are fitted to a bottom-centre origin with their largest side about 1 m, then scaled to the cell. In a grid, each row is as tall as its tallest model and a shorter model is centred in the row, so a landscape console sits level with the middle of the cards beside it.
 
