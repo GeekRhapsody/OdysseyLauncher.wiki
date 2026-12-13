@@ -36,7 +36,7 @@ Until 2026-12-09 the Dreamcast (NA/JP), the Mega-CD (JP), the Super Famicom and 
 ## All systems
 
 
-There are 175 built-in systems, sorted by name.
+There are 174 built-in systems, sorted by name.
 
 | System | Folder name | Alternative names |
 |---|---|---|
@@ -78,6 +78,7 @@ There are 175 built-in systems, sorted by name.
 | Commodore 64 | `c64` | - |
 | Commodore Amiga CD32 | `amigacd32` | - |
 | Commodore CDTV | `cdtv` | - |
+| Commodore PET | `pet` | - |
 | Commodore Plus/4 | `plus4` | - |
 | Commodore VIC-20 | `vic20` | - |
 | Console Arcade Systems | `consolearcade` | - |
@@ -168,6 +169,7 @@ There are 175 built-in systems, sorted by name.
 | Saturn | `saturn` | `saturnjp` |
 | ScummVM | `scummvm` | - |
 | Sega CD | `segacd` | - |
+| Sega Pico | `segapico` | - |
 | SG-1000 | `sg-1000` | - |
 | Sharp X1 | `x1` | - |
 | Sharp X68000 | `x68000` | - |
