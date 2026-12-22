@@ -1,6 +1,6 @@
 # ROM folder names
 
-Odyssey Launcher finds each system's games in a folder named after the system. This page lists the folder name for every built-in system.
+Odyssey Launcher finds each system's games in a folder named after the system. This page lists the folder name for every built-in system. For which systems' saves are managed and synced, see [Supported systems](Supported-systems).
 
 
 ## How the launcher finds a system's games
@@ -31,7 +31,7 @@ These three have no folder. The launcher makes them from your favourites, your p
 
 A system's games from every region go in its one folder. Each game is shown in its own region's box, going by the region in its file name, such as `(Japan)` or `(USA)`: a Japanese Saturn game in a CD jewel case, a Japanese SNES game in the Super Famicom's tall box. The Sega CD is a system of its own, with its own folder.
 
-Until 2026-12-09 the Dreamcast (NA/JP), the Mega-CD (JP), the Super Famicom and the Saturn (JP) were systems of their own. Their folder names (`dreamcastnajp`, `megacdjp`, `sfc`, `superfamicom`, `saturnjp`) are now alternative names of the Dreamcast, the Mega-CD, the SNES and the Saturn. Like any alternative name, such a folder is used only when the system's own folder doesn't exist, so move its games into the system's folder.
+The folder names `dreamcastnajp`, `megacdjp`, `sfc`, `superfamicom` and `saturnjp` are alternative names of the Dreamcast, the Mega-CD, the SNES and the Saturn. Like any alternative name, such a folder is used only when the system's own folder doesn't exist, so keep all of a system's games in the system's own folder.
 
 ## All systems
 

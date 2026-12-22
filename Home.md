@@ -4,6 +4,7 @@ Odyssey Launcher is a fully 3D game launcher (systems grid, games grid, emulator
 
 ## Pages
 
+- [Supported systems](Supported-systems): every built-in system, whether the launcher manages its saves, and whether they sync with a RomM server.
 - [ROM folder names](ROM-folder-names): the folder each system's games go in.
 - [Downloading themes](Downloading-themes): get, update and remove themes from inside the launcher.
 - [Creating themes](Creating-themes): where themes go, the manifest, how to build system models and game templates (material and animation names, limits), and how to get your theme onto the download list.
