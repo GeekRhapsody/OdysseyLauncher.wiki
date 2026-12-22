@@ -4,12 +4,12 @@ This page lists every built-in system, whether the launcher manages its saves, a
 
 ## What the columns mean
 
-**Save management** means each profile has its own saves: the launcher points the emulator at the current profile's folder when a game starts. Without it, the emulator keeps saves in its own folders, and every profile shares them.
+**Save management** means each profile has its own saves: the launcher points the emulator at the current profile's folder when a game starts. Without it, the emulator keeps saves in its own folders, and every profile shares them. A profile can turn save management off for itself (Settings, Library, Profiles, the profile, Don't manage saves): its games then use the emulators' own folders, and its saves don't sync with RomM.
 
 **Synced with RomM** means a game's saves follow your profile to your other computers through your RomM server. It needs all of these:
 
 - A RomM server, set in Settings, Library, RomM server, with Sync saves on (the default).
-- A profile linked to its own RomM account.
+- A profile linked to its own RomM account, with its saves managed (the default).
 - The game on the RomM server (the launcher adds PC games itself, once they have saves to send).
 
 Both columns describe the emulator the launcher uses for the system unless you choose another. If you choose another, the answer can differ: the system's page in the settings says when its emulator shares saves between profiles, and a game's Saves page (X on the game, Saves) shows whether its saves sync.
