@@ -16,9 +16,8 @@ Both columns describe the emulator the launcher uses for the system unless you c
 
 | Value | Meaning |
 |---|---|
-| Yes | The system's default emulator supports it. |
-| Savestates only | Savestates are covered, for emulators that make them. The games have no save files of their own, or the emulator keeps them somewhere that isn't covered. |
-| Savestates and save disks | Savestates are covered, and so are the save disks RetroArch makes for a game. Changes written to the game's own disk image aren't. |
+| Yes | Everything the system's default emulator saves for a game is covered. Where games have no save files, that's their savestates. |
+| Savestates only | Savestates are covered, but the games' own saves aren't, because of where the emulator keeps them. |
 | With (an emulator) | Only when you choose that emulator for the system. |
 | Per game | It depends on the game: see [PC games](#pc-games). |
 | No | Not supported. |
@@ -36,24 +35,24 @@ There are 174 built-in systems, sorted by name.
 | Adam | Yes | No |
 | Adobe Flash | No | No |
 | Adventure Game Studio Game Engine | Per game | Per game, on Windows |
-| Amiga | Yes | Savestates and save disks |
-| Amstrad CPC | Yes | Savestates only |
-| Amstrad GX4000 | Yes | Savestates only |
+| Amiga | Yes | Yes |
+| Amstrad CPC | Yes | Yes |
+| Amstrad GX4000 | Yes | Yes |
 | Apple II | Yes on Windows; with Mednafen on Linux | Yes on Windows; with Mednafen on Linux |
 | Apple IIGS | Yes | Savestates only |
 | Apple Macintosh | Yes | No |
 | Arcade | Yes | Savestates only |
 | Archimedes | Yes | No |
 | Arduboy Miniature Game System | Yes | With RetroArch: Ardens |
-| Atari 2600 | Yes | Savestates only |
-| Atari 5200 | Yes | Savestates only |
-| Atari 7800 ProSystem | Yes | Savestates only |
-| Atari 800 | Yes | Savestates only |
+| Atari 2600 | Yes | Yes |
+| Atari 5200 | Yes | Yes |
+| Atari 7800 ProSystem | Yes | Yes |
+| Atari 800 | Yes | Yes |
 | Atari Jaguar | Yes | Yes |
 | Atari Jaguar CD | Yes on Windows | Yes on Windows |
-| Atari Lynx | Yes | Savestates only |
-| Atari ST | Yes | Savestates only |
-| Atari XE | Yes | Savestates only |
+| Atari Lynx | Yes | Yes |
+| Atari ST | Yes | Yes |
+| Atari XE | Yes | Yes |
 | Atomiswave | Savestates only | Savestates only |
 | Bally Astrocade | Yes | Savestates only |
 | Capcom Play System | Yes | Savestates only |
@@ -61,15 +60,15 @@ There are 174 built-in systems, sorted by name.
 | Capcom Play System II | Yes | Savestates only |
 | Capcom Play System III | Yes | Savestates only |
 | CD-i | Yes | No |
-| ChaiLove Game Engine | Yes | Savestates only |
-| Channel F | Yes | Savestates only |
-| ColecoVision | Yes | Savestates only |
-| Commodore 64 | Yes | Savestates and save disks |
+| ChaiLove Game Engine | Yes | Yes |
+| Channel F | Yes | Yes |
+| ColecoVision | Yes | Yes |
+| Commodore 64 | Yes | Yes |
 | Commodore Amiga CD32 | Yes | Yes |
 | Commodore CDTV | Yes | Yes |
-| Commodore PET | Yes | Savestates and save disks |
-| Commodore Plus/4 | Yes | Savestates and save disks |
-| Commodore VIC-20 | Yes | Savestates and save disks |
+| Commodore PET | Yes | Yes |
+| Commodore Plus/4 | Yes | Yes |
+| Commodore VIC-20 | Yes | Yes |
 | Console Arcade Systems | Yes | Savestates only |
 | CreatiVision | Yes | Yes on Windows; savestates only on Linux |
 | Daphne / LaserDisc | With MAME | Savestates only, with RetroArch: MAME |
@@ -80,7 +79,7 @@ There are 174 built-in systems, sorted by name.
 | Dreamcast | Savestates only | Savestates only |
 | EasyRPG Game Engine | No | No |
 | Electron | Yes | No |
-| Emerson Arcadia 2001 | Yes | Savestates only |
+| Emerson Arcadia 2001 | Yes | Yes on Windows; savestates only on Linux |
 | Epoch Super Cassette Vision | Yes | Savestates only |
 | Famicom Disk System | Yes | Yes |
 | FinalBurn Neo | Yes | Savestates only |
@@ -100,11 +99,11 @@ There are 174 built-in systems, sorted by name.
 | Hartung Game Master | Yes | Savestates only |
 | IBM PC | Yes | Yes |
 | Infocom Z-machine | Yes | Savestates only |
-| Intellivision | Yes | Savestates only |
+| Intellivision | Yes | Yes |
 | Java 2 Micro Edition (J2ME) | Yes | Savestates only |
 | LCD Handheld Games | Yes | Savestates only |
-| LowRes NX Fantasy Console | Yes | Savestates only |
-| Lutro Game Engine | Yes | Savestates only |
+| LowRes NX Fantasy Console | Yes | Yes |
+| Lutro Game Engine | Yes | Yes |
 | M.U.G.E.N Game Engine | Per game | Per game, on Windows |
 | MAME | Yes | Savestates only |
 | Master System | Yes | Yes |
@@ -113,10 +112,10 @@ There are 174 built-in systems, sorted by name.
 | Mega-CD | Yes | Yes |
 | Model 2 | Yes | Savestates only |
 | Model 3 | Yes on Windows; with MAME on Linux | Yes on Windows; savestates only on Linux, with RetroArch: MAME |
-| MSX | Yes | Savestates only |
-| MSX Turbo R | Yes | Savestates only |
-| MSX1 | Yes | Savestates only |
-| MSX2 | Yes | Savestates only |
+| MSX | Yes | Yes |
+| MSX Turbo R | Yes | Yes |
+| MSX1 | Yes | Yes |
+| MSX2 | Yes | Yes |
 | Multi Emulator Super System | Yes | Savestates only |
 | Multivision | Yes | Yes |
 | N-Gage | No | No |
@@ -132,14 +131,14 @@ There are 174 built-in systems, sorted by name.
 | Nintendo 64 | Yes | Yes |
 | Nintendo DS | Yes | Yes |
 | Nintendo Entertainment System | Yes | Yes |
-| Odyssey 2 / Videopac | Yes | Savestates only |
+| Odyssey 2 / Videopac | Yes | Yes |
 | OpenBOR Game Engine | Per game | Per game, on Windows |
-| Palm OS | Yes | Savestates only |
+| Palm OS | Yes | Yes |
 | PC Arcade Systems | Per game | Per game, on Windows |
 | PC Engine / TurboGrafx-16 | Yes | Yes |
 | PC Engine CD / TurboGrafx-CD | Yes | Yes |
 | PC-8800 Series | Yes | Yes |
-| PC-9800 Series | Yes | Savestates only |
+| PC-9800 Series | Yes | Yes |
 | PC-FX | Yes | Yes |
 | PICO-8 Fantasy Console | With RetroArch: Retro8 | No |
 | PlayStation | Yes | Yes |
@@ -160,13 +159,13 @@ There are 174 built-in systems, sorted by name.
 | Sega CD | Yes | Yes |
 | Sega Pico | Yes | Yes |
 | SG-1000 | Yes | Yes |
-| Sharp X1 | Yes | Savestates only |
-| Sharp X68000 | Yes | Savestates only |
-| Sinclair ZX Spectrum | Yes | Savestates only |
+| Sharp X1 | Yes | Yes |
+| Sharp X68000 | Yes | Yes |
+| Sinclair ZX Spectrum | Yes | Yes |
 | Sinclair ZX Spectrum Next | No | No |
-| Sinclair ZX81 | Yes | Savestates only |
+| Sinclair ZX81 | Yes | Yes |
 | Solarus Game Engine | No | No |
-| Spectravideo | Yes | Savestates only |
+| Spectravideo | Yes | Yes |
 | Steam | Per game | No |
 | SuFami Turbo | Yes | Yes |
 | Super A'Can | Yes | Savestates only |
@@ -186,14 +185,14 @@ There are 174 built-in systems, sorted by name.
 | TIC-80 Fantasy Computer | Yes | Yes |
 | Titan Video Game System | Yes | Savestates only |
 | Type X | Per game | Per game, on Windows |
-| Uzebox Open Source Console | Yes | Savestates only |
+| Uzebox Open Source Console | Yes | Yes |
 | V.Smile | Yes | Savestates only |
 | Vectrex | Yes | Yes |
-| Vircon32 Virtual Console | Yes | Savestates only |
+| Vircon32 Virtual Console | Yes | Yes |
 | Virtual Boy | Yes | Yes |
 | Visual Pinball | No | No |
 | WASM-4 Fantasy Console | Yes | Yes |
-| Watara Supervision | Yes | Savestates only |
+| Watara Supervision | Yes | Yes |
 | Wii | Yes | Yes |
 | Wii U | Yes | Yes |
 | Windows | Per game | Per game, on Windows |
@@ -220,4 +219,5 @@ Windows, Steam, Desktop Apps, Ports and the other systems marked "Per game" run 
 - **Mega-CD and Sega CD:** saves to the console's own memory sync. Saves to the RAM cartridge are shared between games and don't sync.
 - **PlayStation Portable:** the standalone PPSSPP needs version 2.0 or later.
 - **PlayStation Vita:** trophies don't sync, and nothing syncs when Vita3K is in portable mode.
+- **Computers with disks or tapes:** a game that saves to its own disk or tape image changes the game's file, which isn't managed or synced. The separate save disks RetroArch can make for Amiga and Commodore games are.
 - **Savestates** sync for RetroArch, PCSX2 and PPSSPP. Other emulators' savestates stay on the computer.
